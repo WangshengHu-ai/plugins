@@ -31,6 +31,15 @@ claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:p
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
+in github copilot cli, generate and install the native adapter from the repository root:
+
+```powershell
+node scripts/generate-pstack-harness-trees.mjs
+copilot plugin install .\harness\pstack\github-copilot
+```
+
+then use `/poteto-mode <task>` in copilot. the [copilot adapter](./docs/harness/github-copilot.md) maps tools, paths, agents, and unsupported cursor features. its setup skill keeps copilot's own model defaults unless you explicitly select valid overrides; it never writes cursor settings. reinstall the generated tree after changing it.
+
 ## get started
 
 two steps:
